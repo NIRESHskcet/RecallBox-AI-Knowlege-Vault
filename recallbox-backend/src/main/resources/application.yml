@@ -89,7 +89,7 @@ recallbox:
     semantic-search-per-minute: 30
     assistant-per-minute: 20
   extraction:
-    user-agent: "RecallBoxBot/1.0 (+personal knowledge vault)"
+    user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     connect-timeout: PT5S
     read-timeout: PT15S
     max-redirects: 5
