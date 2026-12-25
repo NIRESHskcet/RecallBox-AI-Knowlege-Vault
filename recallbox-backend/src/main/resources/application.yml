@@ -144,19 +144,19 @@ recallbox:
       api-key: ${GEMINI_API_KEY:}
       base-url: https://generativelanguage.googleapis.com/v1beta
       connect-timeout: PT10S
-      read-timeout: PT120S
-      structured-output-style: LEGACY   # RESPONSE_FORMAT (current docs) | LEGACY (responseMimeType + responseJsonSchema)
+      read-timeout: PT45S
+      structured-output-style: LEGACY
       structured-output-fallback: true
-      embedding-request-style: LEGACY_TOP_LEVEL   # EMBED_CONTENT_CONFIG (current docs) | LEGACY_TOP_LEVEL (deprecated top-level fields)
+      embedding-request-style: LEGACY_TOP_LEVEL
       summary:
-        model: ${GEMINI_SUMMARY_MODEL:gemini-3.5-flash-lite}
-        max-output-tokens: 4096
+        model: ${GEMINI_SUMMARY_MODEL:gemini-2.5-flash-lite}
+        max-output-tokens: 2048
         requests-per-minute: ${GEMINI_SUMMARY_RPM:10}
         input-max-chars: 60000
         thinking-level: ${GEMINI_SUMMARY_THINKING_LEVEL:}
       assistant:
-        model: ${GEMINI_ASSISTANT_MODEL:gemini-3.8-flash}
-        max-output-tokens: 8192
+        model: ${GEMINI_ASSISTANT_MODEL:gemini-2.5-flash}
+        max-output-tokens: 4096
         requests-per-minute: ${GEMINI_ASSISTANT_RPM:5}
         thinking-level: ${GEMINI_ASSISTANT_THINKING_LEVEL:}
       embedding:
