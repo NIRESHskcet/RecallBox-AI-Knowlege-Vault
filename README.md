@@ -9,7 +9,7 @@ RecallBox is an AI-powered Personal Knowledge Management (PKM) web app that lets
 
 **Live Demo:** [recall-box-ai-knowlege-vault.vercel.app](https://recall-box-ai-knowlege-vault.vercel.app)
 
-#### Features
+## Features
 - Save links & notes with automatic content extraction and AI summarization
 - Semantic search & RAG-powered Knowledge Assistant chat grounded in your vault
 - Dual AI provider mode: **100% offline locally with Ollama** or **free cloud mode with Gemini**
