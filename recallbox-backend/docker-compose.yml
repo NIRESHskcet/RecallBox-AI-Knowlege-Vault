@@ -1,0 +1,16 @@
+# Development database: PostgreSQL + pgvector.
+# Default image is pgvector/pgvector:pg17 (widely available). To match the production target, set PGVECTOR_IMAGE to a
+# PostgreSQL 19 image that ships pgvector 0.8.7 (or use your own pgAdmin-registered server instead of Docker).
+services:
+  db:
+    image: ${PGVECTOR_IMAGE:-pgvector/pgvector:pg17}
+    environment:
+      POSTGRES_DB: recallbox
+      POSTGRES_USER: recallbox
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - recallbox-db:/var/lib/postgresql/data
+volumes:
+  recallbox-db:
