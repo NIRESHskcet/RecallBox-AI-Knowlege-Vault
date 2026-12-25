@@ -28,10 +28,11 @@ public class OAuth2LoginFailureHandler implements AuthenticationFailureHandler {
         if (ex instanceof OAuth2AuthenticationException oae && oae.getError() != null && "access_denied".equals(oae.getError().getErrorCode())) {
             code = "access_denied";
         }
-        log.warn("Google sign-in failed ({}): {}", code, ex.getClass().getSimpleName());
+        String target = UriComponentsBuilder.fromUriString(props.getFrontend().normalizedBaseUrl())
+                .path(props.getFrontend().getLoginPath()).queryParam("error", code).build().toUriString();
+        log.warn("Google sign-in failed ({}): {}; redirecting to {}", code, ex.getClass().getSimpleName(), target);
         var session = req.getSession(false);
         if (session != null) session.invalidate();
-        resp.sendRedirect(UriComponentsBuilder.fromUriString(props.getFrontend().getBaseUrl())
-                .path(props.getFrontend().getLoginPath()).queryParam("error", code).build().toUriString());
+        resp.sendRedirect(target);
     }
 }

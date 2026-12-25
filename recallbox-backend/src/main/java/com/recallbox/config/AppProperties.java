@@ -53,6 +53,14 @@ public class AppProperties {
         private String loginPath = "/login";
         public String getBaseUrl() { return baseUrl; }
         public void setBaseUrl(String v) { this.baseUrl = v; }
+        public String normalizedBaseUrl() {
+            if (baseUrl == null) return "";
+            String trimmed = baseUrl.trim();
+            while (trimmed.endsWith("/")) {
+                trimmed = trimmed.substring(0, trimmed.length() - 1);
+            }
+            return trimmed;
+        }
         public String getCallbackPath() { return callbackPath; }
         public void setCallbackPath(String v) { this.callbackPath = v; }
         public String getLoginPath() { return loginPath; }

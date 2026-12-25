@@ -37,6 +37,18 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         this.auth = auth;
         this.cookies = cookies;
         this.props = props;
+        String baseUrl = props.getFrontend().normalizedBaseUrl();
+        log.info("OAuth2 redirect config: frontendBaseUrl='{}', callbackPath='{}', loginPath='{}', corsAllowedOrigins={}, cookieSecure={}, cookieSameSite='{}'",
+                baseUrl,
+                props.getFrontend().getCallbackPath(),
+                props.getFrontend().getLoginPath(),
+                props.getCors().getAllowedOrigins(),
+                props.getSecurity().isCookieSecure(),
+                props.getSecurity().getCookieSameSite());
+        if (props.getSecurity().isCookieSecure() && (baseUrl.contains("localhost") || baseUrl.contains("127.0.0.1"))) {
+            log.warn("COOKIE_SECURE=true is set, but recallbox.frontend.base-url resolved to '{}'. "
+                    + "Ensure FRONTEND_URL is set on the deployment environment and the service was redeployed.", baseUrl);
+        }
     }
 
     @Override
@@ -51,17 +63,18 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
             }
             User user = users.upsertFromGoogle(oidc.getSubject(), oidc.getEmail(), oidc.getFullName(), oidc.getPicture());
             cookies.write(resp, auth.startSession(user));
-            target = UriComponentsBuilder.fromUriString(props.getFrontend().getBaseUrl())
+            target = UriComponentsBuilder.fromUriString(props.getFrontend().normalizedBaseUrl())
                     .path(props.getFrontend().getCallbackPath()).build().toUriString();
         } catch (ApiException e) {
             log.warn("Google sign-in rejected: {}", e.getMessage());
-            target = UriComponentsBuilder.fromUriString(props.getFrontend().getBaseUrl())
+            target = UriComponentsBuilder.fromUriString(props.getFrontend().normalizedBaseUrl())
                     .path(props.getFrontend().getLoginPath()).queryParam("error", "access_denied").build().toUriString();
         } finally {
             HttpSession session = req.getSession(false);
             if (session != null) session.invalidate();
             SecurityContextHolder.clearContext();
         }
+        log.info("Google sign-in redirecting to {}", target);
         resp.sendRedirect(target);
     }
 }
